@@ -1,58 +1,55 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google"; // 📊 استيراد المكون الرسمي لـ Google Analytics
-import CarStyleChat from "@/components/CarStyleChat"; // 💬 استيراد مكون الشات الذكي لكار ستايل
+import { Cairo, Tajawal } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import CarStyleChat from "@/components/CarStyleChat";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const tajawal = Tajawal({
+  variable: "--font-tajawal",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700", "800"],
+  display: "swap",
 });
 
-// 🛠️ الإعداد الصحيح للـ Viewport في Next.js 14/15 لمنع تحذيرات الـ Build
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#07090e",
 };
 
-// إعدادات الـ Metadata المحسنة للسيو المحلي
 export const metadata: Metadata = {
-  // إضافة metadataBase لضمان توليد الروابط الفرعية وصور OG بشكل صحيح
-  metadataBase: new URL('https://carstyle-sa.com'),
+  metadataBase: new URL("https://carstyle-sa.com"),
 
   title: {
-    default: "كارستايل | رش مطفي ورش مطاطي ورش وكالة للسيارات بالرياض - محمد الرباحي",
+    default: "كارستايل | رش مطفي، رش مطاطي، رش جنوط، رش وكالة ورش لمعة بالرياض",
     template: "%s | كارستايل",
   },
 
   description:
-    "كارستايل بالرياض متخصصون في رش السيارات، السمكرة، رش مطفي ، رش مطاطي ، النانو سيراميك، العازل الحراري، رش الجنوط وتجهيز السيارات بأحدث التقنيات.",
+    "مركز كارستايل بالرياض متخصص في رش السيارات بأعلى معايير الدقة: الرش المطفي، الرش المطاطي، رش الجنوط، رش وكالة، ورش لمعة بإشراف محمد الرباحي.",
 
   keywords: [
     "كارستايل",
     "كارستايل الرياض",
     "رش سيارات الرياض",
-    "سمكرة وبوية الرياض",
-    "رش فرن",
-    "رش مطفي",
-    "رش مطاطي",
+    "الرش المطفي",
+    "الرش المطاطي",
+    "رش الجنوط",
     "رش وكالة",
-    "رش جنوط",
-    "تلميع سيارات",
-    "نانو سيراميك",
-    "عازل حراري",
-    "محمد الرباحي",
-    "زينة سيارات الرياض",
-    "تظليل سيارات",
+    "رش لمعة",
+    "رش فرن بالرياض",
     "تغيير لون السيارة",
+    "محمد الرباحي",
     "محل رش سيارات بالرياض",
-    "ورش رش سيارات الرياض",
-    "أفضل رش سيارات بالرياض",
+    "أفضل مركز رش سيارات بالرياض",
+    "الغرابي الرياض",
   ],
 
   authors: [{ name: "Ali Saleh" }],
@@ -67,18 +64,11 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "كارستايل | رش مطفي ورش مطاطي للسيارات بالرياض",
-    description: "أفضل خدمات رش السيارات والتلميع والزينة والعازل الحراري في الرياض.",
+    title: "كارستايل | المتخصص الأول في رش السيارات بالرياض",
+    description:
+      "خدمات متخصصة في الرش المطفي، الرش المطاطي، رش الجنوط، رش وكالة، ورش لمعة بأعلى جودة في الرياض.",
     url: "https://carstyle-sa.com",
     siteName: "كارستايل",
-    images: [
-      {
-        url: "/images/1.webp",
-        width: 1200,
-        height: 630,
-        alt: "كارستايل الرياض",
-      },
-    ],
     locale: "ar_SA",
     type: "website",
   },
@@ -97,27 +87,24 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cairo.variable} ${tajawal.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-gray-900">
-
+      <body className="min-h-full flex flex-col bg-[#07090e] text-slate-100 font-sans selection:bg-amber-400/30 selection:text-amber-100">
         {children}
 
-        {/* 💬 إضافة الشات الذكي ليظهر في زاوية كافة صفحات الموقع */}
         <CarStyleChat />
 
-        {/* 📊 ربط قوقل أناليتكس بأحدث طريقة لـ Next.js */}
         <GoogleAnalytics gaId="G-JJSX2X23M4" />
 
-        {/* Local Business Schema لتحسين ظهور الموقع في قوقل */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "AutoBodyShop",
-              name: "كارستايل",
-              image: "https://carstyle-sa.com/images/1.webp",
+              name: "كارستايل - Car Style",
+              description:
+                "مركز متخصص في الرش المطفي، الرش المطاطي، رش الجنوط، رش وكالة، ورش لمعة للسيارات في الرياض.",
               url: "https://carstyle-sa.com",
               telephone: "+966553368215",
               address: {
@@ -127,9 +114,9 @@ export default function RootLayout({
               },
               areaServed: "الرياض",
               sameAs: [
-                "https://maps.app.goo.gl/mWdPnqfxNkcpfa2t6",
+                "https://maps.app.goo.gl/HhcEkCwA2h9sih2m7",
                 "https://www.tiktok.com/@user1853168014566",
-                "https://g.page/r/Cd_j_pTnHdnuEBI/review"
+                "https://g.page/r/Cd_j_pTnHdnuEBI/review",
               ],
               aggregateRating: {
                 "@type": "AggregateRating",
