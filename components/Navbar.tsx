@@ -8,8 +8,8 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { href: "#services", label: "الخدمات الخمس" },
-  { href: "#process", label: "آلية العمل" },
+  { href: "#services", label: "الخدمات الأربع" },
+  { href: "#process", label: "الضمان وآلية العمل" },
   { href: "#reviews", label: "تقييمات العملاء" },
   { href: "#location", label: "الموقع والتواصل" },
 ];

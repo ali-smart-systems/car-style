@@ -8,17 +8,17 @@ interface Message {
 }
 
 const QUICK_PROMPTS = [
-  "استفسار عن الرش المطفي",
-  "الفرق بين الرش المطاطي ورش الوكالة",
-  "تفاصيل رش الجنوط",
-  "كم يستغرق رش اللمعة؟",
+  "تفاصيل رش مطفي مطاطي",
+  "كم سعر رش الجنوط؟",
+  "استفسار عن رش الديكورات الداخلية",
+  "تفاصيل رش بلاك اديشن والضمان",
 ];
 
 export default function CarStyleChat() {
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: "bot",
-      text: "يا هلا بك يا غالي في مركز كارستايل لرش السيارات بالرياض! أنا مساعدك الذكي، كيف أقدر أخدمك اليوم؟ (الرش المطفي، الرش المطاطي، رش الجنوط، رش وكالة، أو رش لمعة)",
+      text: "يا هلا بك يا غالي في مركز كارستايل بالرياض! أنا مساعدك الذكي، نقدم حصرياً: رش مطفي مطاطي، رش جنوط، رش الديكورات الداخلية، ورش بلاك اديشن (Black Edition) — وجميع أعمالنا بضمان سنتين. كيف أقدر أخدمك اليوم؟",
     },
   ]);
   const [input, setInput] = useState("");
@@ -52,7 +52,7 @@ export default function CarStyleChat() {
           sender: "bot",
           text:
             data.reply ||
-            "يا هلا بك يا غالي في كارستايل، شرفنا بالزيارة أو تواصل معنا عبر الواتساب وأبشر بسعدك!",
+            "يا هلا بك يا غالي في كارستايل، جميع أعمالنا بضمان سنتين! شرفنا بالزيارة أو تواصل معنا عبر الواتساب وأبشر بسعدك.",
         },
       ]);
     } catch {
@@ -69,7 +69,7 @@ export default function CarStyleChat() {
   };
 
   return (
-    /* Positioned cleanly in the independent Bottom-Left corner (z-50) so it NEVER overlaps the Bottom-Right contact dock (z-40) on mobile or desktop */
+    /* Positioned cleanly in the independent Bottom-Left corner (z-50) so it NEVER overlaps the Bottom-Right contact dock (z-40) */
     <div
       className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-50 font-sans"
       dir="rtl"
@@ -108,8 +108,8 @@ export default function CarStyleChat() {
                 <h3 className="text-white font-extrabold text-sm leading-tight">
                   مساعد كارستايل الذكي
                 </h3>
-                <p className="text-[11px] text-emerald-400 font-semibold">
-                  متاح الآن للرد على استفساراتك
+                <p className="text-[11px] text-amber-300 font-semibold">
+                  ضمان سنتين على جميع الأعمال
                 </p>
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function CarStyleChat() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
-              placeholder="اسأل عن المطفي، المطاطي، الجنوط، الوكالة أو اللمعة..."
+              placeholder="اسأل عن مطفي مطاطي، جنوط، ديكورات، أو بلاك اديشن..."
               className="flex-1 bg-[#070a12] text-white placeholder:text-slate-500 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border border-white/10 focus:outline-none focus:border-amber-400/70"
             />
             <button

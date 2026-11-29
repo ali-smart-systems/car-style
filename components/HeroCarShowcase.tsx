@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 
-type HeroFinishKey = "gloss" | "matte" | "rubber" | "oem" | "rims";
+type HeroFinishKey = "matte-rubber" | "rims" | "interior" | "black-edition";
 
 interface HeroFinishSpec {
   key: HeroFinishKey;
@@ -16,49 +16,41 @@ interface HeroFinishSpec {
 
 const HERO_FINISHES: HeroFinishSpec[] = [
   {
-    key: "matte",
-    label: "مطفي",
-    fullTitle: "الرش المطفي",
-    tag: "STEALTH MATTE",
-    src: "/images/services/matte.jpg",
-    alt: "الرش المطفي - سيارة رياضية بطلاء أسود فحمي مطفي في استوديو كارستايل",
-  },
-  {
-    key: "rubber",
-    label: "مطاطي",
-    fullTitle: "الرش المطاطي",
-    tag: "PEELABLE RUBBER",
-    src: "/images/services/rubber.jpg",
-    alt: "الرش المطاطي - سيارة عصرية بطلاء مطاطي قابل للإزالة لحماية الهيكل",
+    key: "matte-rubber",
+    label: "مطفي مطاطي",
+    fullTitle: "رش مطفي مطاطي",
+    tag: "MATTE RUBBER",
+    src: "/images/services/matte-rubber.jpg",
+    alt: "رش مطفي مطاطي - سيارة رياضية بطلاء أسود مطفي مطاطي في استوديو كارستايل",
   },
   {
     key: "rims",
     label: "جنوط",
-    fullTitle: "رش الجنوط",
+    fullTitle: "رش جنوط",
     tag: "ALLOY RIMS",
     src: "/images/services/rims.jpg",
-    alt: "رش الجنوط - جنط رياضي متعدد الأضلاع ومكابح حمراء احترافية",
+    alt: "رش جنوط - جنط رياضي متعدد الأضلاع ومكابح حمراء احترافية",
   },
   {
-    key: "oem",
-    label: "وكالة",
-    fullTitle: "رش وكالة",
-    tag: "OEM FACTORY",
-    src: "/images/services/oem.jpg",
-    alt: "رش وكالة - سيارة فاخرة بطلاء مصنعي متجانس ومطابقة لونية دقيقة",
+    key: "interior",
+    label: "ديكورات",
+    fullTitle: "رش الديكورات الداخلية",
+    tag: "INTERIOR TRIM",
+    src: "/images/services/interior.jpg",
+    alt: "رش الديكورات الداخلية - تشطيب فاخر لديكور المقصورة والكونسول",
   },
   {
-    key: "gloss",
-    label: "لمعة",
-    fullTitle: "رش لمعة",
-    tag: "MIRROR GLOSS",
-    src: "/images/services/gloss.jpg",
-    alt: "رش لمعة - سيارة فاخرة بطلاء شديد اللمعان وبريق مرآتي عميق",
+    key: "black-edition",
+    label: "بلاك اديشن",
+    fullTitle: "رش بلاك اديشن (Black Edition)",
+    tag: "BLACK EDITION",
+    src: "/images/services/black-edition.jpg",
+    alt: "رش بلاك اديشن - تحويل كامل للشبك والنيكل والإطارات إلى الأسود الفاخر",
   },
 ];
 
 export default function HeroCarShowcase() {
-  const [selectedKey, setSelectedKey] = useState<HeroFinishKey>("matte");
+  const [selectedKey, setSelectedKey] = useState<HeroFinishKey>("matte-rubber");
   const finish =
     HERO_FINISHES.find((item) => item.key === selectedKey) ?? HERO_FINISHES[0];
 
@@ -75,16 +67,20 @@ export default function HeroCarShowcase() {
               CAR STYLE GALLERY
             </span>
             <span className="text-xs text-slate-400 font-semibold">
-              معاينة نتائج الطلاء للخدمات الخمس
+              استعرض خدماتنا الأربع المتخصصة
             </span>
           </div>
-          <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
-            {finish.tag}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black bg-amber-400/15 text-amber-300 border border-amber-400/35">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            ضمان سنتين
           </span>
         </div>
 
-        {/* Interactive 5-Service Switcher */}
-        <div className="grid grid-cols-5 gap-1.5 mb-4 p-1 rounded-2xl bg-[#070a12] border border-white/[0.07]">
+        {/* Interactive 4-Service Switcher */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4 p-1 rounded-2xl bg-[#070a12] border border-white/[0.07]">
           {HERO_FINISHES.map((item) => {
             const active = item.key === selectedKey;
             return (
@@ -92,7 +88,7 @@ export default function HeroCarShowcase() {
                 key={item.key}
                 type="button"
                 onClick={() => setSelectedKey(item.key)}
-                className={`py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer ${
+                className={`py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer ${
                   active
                     ? "bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20"
                     : "text-slate-400 hover:text-white hover:bg-white/[0.05]"
@@ -115,30 +111,30 @@ export default function HeroCarShowcase() {
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="object-cover object-center transition-all duration-500"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
-          <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between">
-            <span className="px-3 py-1 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-xs font-extrabold text-white">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
+          <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between gap-2">
+            <span className="px-3 py-1 rounded-xl bg-black/65 backdrop-blur-md border border-white/15 text-xs font-extrabold text-white">
               {finish.fullTitle}
             </span>
-            <span className="text-[10px] font-bold tracking-[0.18em] text-amber-300/90 uppercase bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-400/20">
-              HD STUDIO
+            <span className="text-[10px] font-bold tracking-[0.16em] text-amber-300/90 uppercase bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-400/25">
+              {finish.tag}
             </span>
           </div>
         </div>
 
-        {/* 4 Trust Metrics Grid */}
+        {/* 4 Trust Metrics Grid (Featuring 2-Year Warranty prominently) */}
         <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-3.5 text-center">
+            <p className="text-lg sm:text-xl font-black text-amber-300">ضمان سنتين</p>
+            <p className="text-xs text-amber-100/80 mt-0.5">على جميع الأعمال</p>
+          </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-center">
-            <p className="text-lg sm:text-xl font-black text-amber-300">4.9 / 5</p>
+            <p className="text-lg sm:text-xl font-black text-white">4.9 / 5</p>
             <p className="text-xs text-slate-400 mt-0.5">تقييم قوقل (+87 عميل)</p>
           </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-center">
-            <p className="text-lg sm:text-xl font-black text-white">5 خدمات</p>
-            <p className="text-xs text-slate-400 mt-0.5">تخصص كامل في الرش</p>
-          </div>
-          <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-center">
-            <p className="text-lg sm:text-xl font-black text-blue-300">100%</p>
-            <p className="text-xs text-slate-400 mt-0.5">مطابقة لون بالكمبيوتر</p>
+            <p className="text-lg sm:text-xl font-black text-blue-300">4 خدمات</p>
+            <p className="text-xs text-slate-400 mt-0.5">تخصص دقيق ومباشر</p>
           </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-center">
             <p className="text-lg sm:text-xl font-black text-emerald-300">الرياض</p>

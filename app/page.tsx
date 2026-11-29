@@ -13,33 +13,32 @@ const IFRAME_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.5977931323385!2d46.7231454!3d24.6461011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f05fd9b95f087%3A0xeed91de794fee3df!2z2YPYp9ix2LPYqtmK2KfZhCAtIOCdirix2LQg2KfZhNiz2YrYp6Future2KfYqiDYp9mE2Ybad9ix2KfYqNmK2Iwg2KfZhNix2YrYp6IdIDEyNjQ0!5e0!3m2!1sar!2ssa!4v1715880000000!5m2!1sar!2ssa";
 
 const QUICK_SERVICE_LINKS = [
-  { id: "service-matte", label: "الرش المطفي" },
-  { id: "service-rubber", label: "الرش المطاطي" },
-  { id: "service-rims", label: "رش الجنوط" },
-  { id: "service-oem", label: "رش وكالة" },
-  { id: "service-gloss", label: "رش لمعة" },
+  { id: "service-matte-rubber", label: "رش مطفي مطاطي" },
+  { id: "service-rims", label: "رش جنوط" },
+  { id: "service-interior", label: "رش الديكورات الداخلية" },
+  { id: "service-black-edition", label: "رش بلاك اديشن (Black Edition)" },
 ];
 
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "الفحص واختيار الدرجة اللونية",
-    desc: "معاينة حالة الطلاء وتحديد النوع المناسب (مطفي، مطاطي، وكالة، لمعة، أو جنوط) مع مطابقة كود اللون بدقة.",
+    title: "المعاينة واختيار الخدمة واللون",
+    desc: "فحص السيارة وتحديد التفاصيل الدقيقة سواء لرش مطفي مطاطي، رش الجنوط، الديكورات الداخلية، أو تحويل بلاك اديشن.",
   },
   {
     step: "02",
-    title: "التجهيز والصنفرة الدقيقة",
-    desc: "عزل الأجزاء غير المشمولة بدقة وتجهيز السطح وتنعيمه لضمان تماسك الطلاء وسلامة التفاصيل.",
+    title: "التجهيز والعزل الاحترافي",
+    desc: "فك وتغليف الأجزاء المحيطة وتنظيف وصنفرة السطح بدقة لضمان ثبات الطلاء وسلامة تفاصيل السيارة.",
   },
   {
     step: "03",
-    title: "الرش الاحترافي بالفرن",
-    desc: "تطبيق طبقات متجانسة داخل بيئة نظيفة ومحكومة الحرارة للحصول على سماكة متوازنة ولمسة نهائية ناعمة.",
+    title: "التطبيق بطبقات متوازنة",
+    desc: "رش احترافي بمواد عالية الجودة مقاومة للشمس والحرارة للحصول على تغطية متجانسة وملمس فاخر.",
   },
   {
     step: "04",
-    title: "الفحص النهائي والتسليم",
-    desc: "مراجعة شاملة تحت إضاءة الفحص للتأكد من خلو السطح من أي عيوب قبل تسليم سيارتك بأعلى جاهزية.",
+    title: "الفحص النهائي وضمان السنتين",
+    desc: "مراجعة شاملة تحت إضاءة الفحص وتسليم سيارتك مع ضمان حقيقي لمدة سنتين على جميع الأعمال.",
   },
 ];
 
@@ -120,9 +119,8 @@ export default function Home() {
       </aside>
 
       <main>
-        {/* HERO SECTION — Pure CSS & SVG Studio Aesthetics (Zero external images/videos) */}
+        {/* HERO SECTION */}
         <section className="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/[0.06]">
-          {/* Studio Background Layers */}
           <div className="pointer-events-none absolute inset-0 studio-grid opacity-70" />
           <div className="pointer-events-none absolute -top-40 right-1/2 translate-x-1/2 w-[780px] h-[420px] rounded-full bg-gradient-to-b from-amber-500/15 via-blue-600/10 to-transparent blur-3xl animate-pulse-soft" />
           <div className="pointer-events-none absolute bottom-0 left-0 w-[420px] h-[320px] rounded-full bg-blue-600/10 blur-3xl" />
@@ -131,22 +129,36 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
               {/* Hero Content */}
               <div className="lg:col-span-7 text-center lg:text-right">
-                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-bold text-slate-200 mb-6 backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  مركز كارستايل لرش السيارات — الرياض، الغرابي
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-bold text-slate-200 backdrop-blur-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    مركز كارستايل بالرياض — حي الغرابي
+                  </div>
+
+                  {/* Prominent 2-Year Warranty Hero Badge */}
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-l from-amber-400/20 to-amber-500/10 border border-amber-400/45 text-xs sm:text-sm font-black text-amber-300 shadow-lg shadow-amber-500/10">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>ضمان سنتين على جميع الأعمال</span>
+                  </div>
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.22] tracking-tight mb-5">
-                  إتقان طلاء السيارات
+                  تخصيص ورش السيارات
                   <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-amber-400 to-blue-400">
-                    بمعايير الوكالة والفخامة
+                    بجودة فاخرة وضمان سنتين
                   </span>
                 </h1>
 
                 <p className="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                  نمنح سيارتك المظهر الذي تستحقه عبر خمس خدمات رش متخصصة:
-                  <strong className="text-white font-bold"> الرش المطفي، الرش المطاطي، رش الجنوط، رش وكالة، ورش لمعة</strong>{" "}
-                  بإشراف مباشر من محمد الرباحي.
+                  نرتقي بمظهر سيارتك من الداخل والخارج عبر أربع خدمات متخصصة:
+                  <strong className="text-white font-bold">
+                    {" "}
+                    رش مطفي مطاطي، رش جنوط، رش الديكورات الداخلية، ورش بلاك اديشن (Black Edition)
+                  </strong>{" "}
+                  بإشراف مباشر من محمد الرباحي وبضمان سنتين على جميع الأعمال.
                 </p>
 
                 {/* Primary Hero CTAs */}
@@ -164,7 +176,7 @@ export default function Home() {
                     href="#services"
                     className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white font-bold text-base transition-all text-center"
                   >
-                    استعرض الخدمات الخمس
+                    استعرض الخدمات الأربع
                   </a>
 
                   <a
@@ -175,7 +187,7 @@ export default function Home() {
                   </a>
                 </div>
 
-                {/* Quick Jump Chips for the 5 Core Services */}
+                {/* Quick Jump Chips for the 4 Core Services */}
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                   {QUICK_SERVICE_LINKS.map((item) => (
                     <a
@@ -189,7 +201,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Hero Studio Showcase Card — High-Detail Interactive Paint Booth Car Visual */}
+              {/* Hero Interactive Showcase */}
               <div className="lg:col-span-5">
                 <HeroCarShowcase />
               </div>
@@ -197,24 +209,58 @@ export default function Home() {
           </div>
         </section>
 
-        {/* THE 5 CORE SERVICES SECTION */}
+        {/* THE 4 CORE SERVICES SECTION */}
         <ServicesShowcase whatsappBase={WHATSAPP_LINK} />
 
-        {/* STUDIO PROCESS SECTION */}
+        {/* TRUST, 2-YEAR WARRANTY & STUDIO PROCESS SECTION */}
         <section
           id="process"
           className="relative py-24 px-4 sm:px-6 lg:px-8 border-y border-white/[0.06] bg-[#0a0e17]"
         >
           <div className="max-w-7xl mx-auto">
+            {/* Highlighted 2-Year Warranty Trust Banner */}
+            <div className="mb-16 rounded-3xl border border-amber-400/35 bg-gradient-to-l from-amber-400/15 via-[#131a2a] to-[#0f1523] p-7 sm:p-10 shadow-2xl">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
+                <div className="flex flex-col sm:flex-row items-center gap-5">
+                  <div className="w-16 h-16 shrink-0 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/25">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span className="inline-block text-xs font-black tracking-[0.2em] text-amber-300 uppercase mb-1">
+                      2-YEAR OFFICIAL WARRANTY
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+                      ضمان سنتين على جميع الأعمال
+                    </h2>
+                    <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                      في مركز كارستايل نثق بجودة موادنا ودقة تنفيذنا، لذلك نقدم لك ضماناً حقيقياً لمدة سنتين على ثبات اللون وجودة الطلاء ومقاومة الحرارة لجميع خدماتنا الأربع.
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 w-full sm:w-auto px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-all text-center"
+                >
+                  احجز خدمتك بضمان سنتين
+                </a>
+              </div>
+            </div>
+
             <div className="max-w-2xl mx-auto text-center mb-14">
               <span className="inline-block text-xs font-bold tracking-[0.2em] text-blue-400 uppercase mb-3">
                 منهجية التنفيذ
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
-                كيف ننفّذ رش سيارتك في كارستايل؟
-              </h2>
+              <h3 className="text-3xl sm:text-4xl font-black text-white mb-4">
+                كيف ننفّذ سيارتك في كارستايل؟
+              </h3>
               <p className="text-slate-400 text-base leading-relaxed">
-                أربع خطوات مدروسة تضمن ثبات الطلاء، دقة اللون، ولمسة نهائية تليق بسيارتك.
+                أربع خطوات دقيقة تضمن ثبات الطلاء، نظافة العزل، ولمسة نهائية تليق بسيارتك.
               </p>
             </div>
 
@@ -228,9 +274,9 @@ export default function Home() {
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/20 to-blue-500/10 border border-amber-400/25 flex items-center justify-center text-amber-300 font-black text-base mb-5">
                       {item.step}
                     </div>
-                    <h3 className="text-lg font-extrabold text-white mb-3">
+                    <h4 className="text-lg font-extrabold text-white mb-3">
                       {item.title}
-                    </h3>
+                    </h4>
                     <p className="text-sm text-slate-400 leading-7">
                       {item.desc}
                     </p>
@@ -343,7 +389,7 @@ export default function Home() {
                 موقعنا وأوقات العمل
               </h2>
               <p className="text-slate-400 text-base">
-                الرياض — حي الغرابي | جاهزون لاستقبال سيارتك وتقديم الاستشارة المناسبة.
+                الرياض — حي الغرابي | جاهزون لاستقبال سيارتك وتنفيذ طلبك بضمان سنتين.
               </p>
             </div>
 
@@ -435,7 +481,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* FOOTER — Clean Pure CSS Surface (Zero background images, Zero Haraj) */}
+      {/* FOOTER */}
       <footer className="relative border-t border-white/[0.08] bg-[#05070b] py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/[0.07]">
@@ -445,12 +491,12 @@ export default function Home() {
                 CAR STYLE RIYADH
               </p>
               <p className="text-sm text-slate-400 leading-7 max-w-sm">
-                مركز متخصص في رش السيارات بالرياض بإشراف محمد الرباحي — نقدم أعلى مستويات الجودة في الطلاء واللمسات النهائية.
+                مركز متخصص في رش السيارات بالرياض بإشراف محمد الرباحي — جميع خدماتنا مشمولة بضمان سنتين على العمل والثبات.
               </p>
             </div>
 
             <div>
-              <h4 className="text-sm font-black text-white mb-4">الخدمات الخمس</h4>
+              <h4 className="text-sm font-black text-white mb-4">الخدمات الأربع</h4>
               <ul className="space-y-2.5 text-sm text-slate-400">
                 {QUICK_SERVICE_LINKS.map((item) => (
                   <li key={item.id}>
