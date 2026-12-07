@@ -11,7 +11,7 @@ const emptySubscribe = () => () => {};
 function getClientIsInAppBrowser(): boolean {
   const win = window as WindowWithOpera;
   const ua = navigator.userAgent || navigator.vendor || win.opera || "";
-  return /(TikTok|Bytedance|Instagram|FBAN|FBAV|Snapchat|Twitter)/i.test(ua);
+  return /(Instagram|FBAN|FBAV|Snapchat|Twitter)/i.test(ua);
 }
 
 function getServerSnapshot(): boolean {
