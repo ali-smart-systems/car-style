@@ -144,7 +144,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row justify-between items-center gap-3 text-slate-500 text-xs sm:text-sm pb-12 sm:pb-0">
-          <p>© 2026 كارستايل (carstyle-sa.com) - جميع الحقوق محفوظة</p>
+          <p>© 2026 كارستايل (www.carstyle-sa.com) - جميع الحقوق محفوظة</p>
           <p>تطوير: علي صالح</p>
         </div>
       </div>

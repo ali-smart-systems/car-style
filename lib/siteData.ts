@@ -1,4 +1,4 @@
-export const SITE_URL = "https://carstyle-sa.com";
+export const SITE_URL = "https://www.carstyle-sa.com";
 export const WHATSAPP_LINK = "https://api.whatsapp.com/send?phone=966553368215";
 export const PHONE_LINK = "tel:+966553368215";
 export const PHONE_DISPLAY = "+966 55 336 8215";

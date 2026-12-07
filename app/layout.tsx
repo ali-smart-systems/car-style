@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import CarStyleChat from "@/components/CarStyleChat";
+import { SITE_URL } from "@/lib/siteData";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -25,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://carstyle-sa.com"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
     default:
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
     title: "كارستايل | متخصصون في رش السيارات بالرياض بضمان سنتين",
     description:
       "رش مطفي مطاطي، رش جنوط، رش الديكورات الداخلية، ورش بلاك اديشن (Black Edition) مع ضمان سنتين على جميع الأعمال في الرياض.",
-    url: "https://carstyle-sa.com",
+    url: SITE_URL,
     siteName: "كارستايل",
     locale: "ar_SA",
     type: "website",
@@ -123,7 +124,7 @@ export default function RootLayout({
               name: "كارستايل - Car Style",
               description:
                 "مركز متخصص في رش مطفي مطاطي، رش جنوط، رش الديكورات الداخلية، ورش بلاك اديشن (Black Edition) بالرياض مع ضمان سنتين على جميع الأعمال.",
-              url: "https://carstyle-sa.com",
+              url: SITE_URL,
               telephone: "+966553368215",
               address: {
                 "@type": "PostalAddress",

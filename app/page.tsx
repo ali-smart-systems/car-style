@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import FAQAccordion from "@/components/FAQAccordion";
 import FloatingContactDock from "@/components/FloatingContactDock";
@@ -20,8 +21,18 @@ import {
   REVIEWS,
   RIYADH_ZONES,
   SERVICES_DATA,
+  SITE_URL,
   WHATSAPP_LINK,
 } from "@/lib/siteData";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    url: SITE_URL,
+  },
+};
 
 export default function Home() {
   const faqSchema = {
