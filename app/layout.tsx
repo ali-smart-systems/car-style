@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import CarStyleChat from "@/components/CarStyleChat";
-import { SITE_URL } from "@/lib/siteData";
+import { GOOGLE_MAPS_LINK, SITE_URL } from "@/lib/siteData";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -133,7 +133,7 @@ export default function RootLayout({
               },
               areaServed: "الرياض",
               sameAs: [
-                "https://maps.app.goo.gl/HhcEkCwA2h9sih2m7",
+                GOOGLE_MAPS_LINK,
                 "https://g.page/r/Cd_j_pTnHdnuEBI/review",
               ],
               aggregateRating: {

@@ -3,10 +3,11 @@ export const WHATSAPP_LINK = "https://api.whatsapp.com/send?phone=966553368215";
 export const PHONE_LINK = "tel:+966553368215";
 export const PHONE_DISPLAY = "+966 55 336 8215";
 export const PHONE_LOCAL = "0553368215";
-export const GOOGLE_MAPS_LINK = "https://maps.app.goo.gl/HhcEkCwA2h9sih2m7";
+export const GOOGLE_MAPS_LINK =
+  "https://www.google.com/maps/search/?api=1&query=24.6472152,46.7202241";
 export const GOOGLE_REVIEW_LINK = "https://g.page/r/Cd_j_pTnHdnuEBI/review";
 export const IFRAME_SRC =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.5977931323385!2d46.7231454!3d24.6461011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f05fd9b95f087%3A0xeed91de794fee3df!2z2YPYp9ix2LPYqtmK2KfZhCAtIOCdirix2LQg2KfZhNiz2YrYp6Future2KfYqiDYp9mE2Ybad9ix2KfYqNmK2Iwg2KfZhNix2YrYp6IdIDEyNjQ0!5e0!3m2!1sar!2ssa!4v1715880000000!5m2!1sar!2ssa";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3626.316983981535!2d46.720224099999996!3d24.647215199999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f05004523496d%3A0xb50ca2dd987b9ab6!2z2YPYp9ix2LPYqtin2YrZhCDZhNix2LQg2KfZhNiv2YrZg9mI2LHYp9iqINin2YTYr9in2K7ZhNmK2Ycg2YjYp9mE2KzZhtmI2Lc!5e0!3m2!1sar!2s!4v1796846380091!5m2!1sar!2s";
 
 export function getWhatsAppBookingUrl(serviceLabel?: string): string {
   const text = serviceLabel

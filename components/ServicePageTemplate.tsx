@@ -12,6 +12,7 @@ import {
   getServiceGallery,
   getWhatsAppBookingUrl,
   GOOGLE_MAPS_LINK,
+  IFRAME_SRC,
   PHONE_DISPLAY,
   PHONE_LINK,
   RIYADH_ZONES,
@@ -53,8 +54,8 @@ export default function ServicePageTemplate({
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 24.6461011,
-          longitude: 46.7231454,
+          latitude: 24.6472152,
+          longitude: 46.7202241,
         },
         areaServed: ALL_RIYADH_AREAS.map((area) => ({
           "@type": "Place",
@@ -87,7 +88,7 @@ export default function ServicePageTemplate({
           reviewCount: "87",
         },
         sameAs: [
-          "https://maps.app.goo.gl/HhcEkCwA2h9sih2m7",
+          GOOGLE_MAPS_LINK,
           "https://g.page/r/Cd_j_pTnHdnuEBI/review",
         ],
       },
@@ -530,15 +531,40 @@ export default function ServicePageTemplate({
               ))}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href={GOOGLE_MAPS_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-sm font-extrabold text-white transition-all"
-              >
-                الاتجاهات إلى مركز كارستايل (حي الغرابي - الرياض) ↗
-              </a>
+            {/* Official Shop Location Card + Responsive Google Map */}
+            <div className="rounded-3xl p-5 sm:p-7 bg-[#0e1422] border border-white/[0.09] shadow-2xl space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold text-amber-400 mb-1">
+                    موقع المحل على الخريطة
+                  </p>
+                  <h3 className="text-lg sm:text-xl font-black text-white">
+                    محل كارستايل — حي الغرابي، الرياض
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                    السبت – الخميس: 9:00 ص – 11:00 م | الجمعة: 2:00 م – 11:00 م
+                  </p>
+                </div>
+
+                <a
+                  href={GOOGLE_MAPS_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black transition-all shadow-lg shadow-amber-500/15"
+                >
+                  <span>عرض الاتجاهات</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <iframe
+                title="موقع محل كارستايل لرش الديكورات الداخلية والجنوط - حي الغرابي، الرياض"
+                src={IFRAME_SRC}
+                className="w-full h-[320px] md:h-[420px] rounded-2xl overflow-hidden border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
           </div>
         </section>

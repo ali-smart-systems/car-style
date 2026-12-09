@@ -626,23 +626,14 @@ export default function Home() {
               </div>
 
               {/* Map Card */}
-              <div className="lg:col-span-7 relative min-h-[380px] rounded-3xl overflow-hidden border border-white/[0.09] bg-[#0e1422] shadow-2xl">
-                <a
-                  href={GOOGLE_MAPS_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute top-4 right-4 z-10 bg-[#07090e]/90 hover:bg-amber-400 text-white hover:text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg transition-all border border-white/15"
-                >
-                  الفتح في خرائط Google ↗
-                </a>
-
+              <div className="lg:col-span-7 flex flex-col justify-center rounded-3xl p-2 sm:p-2.5 border border-white/[0.09] bg-[#0e1422] shadow-2xl">
                 <iframe
-                  title="موقع مركز كارستايل الرياض الغرابي"
+                  title="موقع محل كارستايل لرش الديكورات الداخلية والجنوط - حي الغرابي، الرياض"
                   src={IFRAME_SRC}
-                  className="w-full h-full min-h-[380px] border-0 opacity-95"
+                  className="w-full h-[320px] md:h-[420px] rounded-2xl overflow-hidden border-0"
                   allowFullScreen
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
             </div>
